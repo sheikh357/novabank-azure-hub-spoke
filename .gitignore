@@ -1,0 +1,14 @@
+# Never commit credentials, private exports or full submission archives.
+*.pem
+*.key
+*.ppk
+*.pfx
+*.zip
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+AzureResources.csv
+NovaBank_Final_Resource_Inventory.csv
+NovaBank_Final_Project_Report.*
+private/

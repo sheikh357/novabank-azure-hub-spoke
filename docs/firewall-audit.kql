@@ -1,0 +1,28 @@
+// Reusable Azure Monitor Logs examples for the NovaBank lab.
+// Run each query separately in the Log Analytics workspace.
+// Adjust time range to include the test records; these examples use the last 24 hours.
+
+// Application allow/deny events
+AZFWApplicationRule
+| where TimeGenerated > ago(24h)
+| project TimeGenerated, SourceIp, Fqdn, Action
+| order by TimeGenerated desc
+
+// Inter-spoke network decisions
+AZFWNetworkRule
+| where TimeGenerated > ago(24h)
+| where SourceIp == "10.1.1.4" and DestinationIp == "10.2.1.4"
+| summarize LogCount=count() by SourceIp, DestinationIp, DestinationPort, Protocol, Action
+| order by DestinationPort asc
+
+// Application events by destination and action
+AZFWApplicationRule
+| where TimeGenerated > ago(24h)
+| summarize LogCount=count() by Fqdn, Action
+| order by LogCount desc
+
+// Network events by port and action
+AZFWNetworkRule
+| where TimeGenerated > ago(24h)
+| summarize LogCount=count() by DestinationPort, Action
+| order by DestinationPort asc

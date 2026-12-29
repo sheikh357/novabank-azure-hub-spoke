@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500">
+<title>NovaBank Azure multi-region hub-and-spoke architecture</title><desc>Deployed topology, routing, policy, private access and Phase 7 observed security validation.</desc>
+<defs>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00877e"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#7558a7"/></marker>
+<marker id="grey" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7693aa"/></marker>
+</defs>
+<rect x="0" y="0" width="2400" height="1500" rx="0" fill="#f5f9fd" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="2400" height="134" rx="0" fill="#102e4b" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="13" height="134" rx="0" fill="#00a4ef" stroke="none" stroke-width="1"/>
+<text x="44" y="56" font-family="DejaVu Sans" font-size="43" fill="#ffffff" font-weight="700" text-anchor="start">NovaBank | Azure multi-region network architecture</text>
+<text x="46" y="96" font-family="DejaVu Sans" font-size="23" fill="#c6e2f8" font-weight="400" text-anchor="start">Hub-and-spoke security design  •  Phase 8 final architecture  •  29 Dec 2026</text>
+<text x="2354" y="53" font-family="DejaVu Sans" font-size="18" fill="#d6e9f8" font-weight="700" text-anchor="end">MUHAMMAD YOUNAS SOHAIL</text>
+<text x="2354" y="85" font-family="DejaVu Sans" font-size="17" fill="#9dcced" font-weight="600" text-anchor="end">AZURE INFRASTRUCTURE LAB</text>
+<rect x="25" y="260" width="2350" height="891" rx="18" fill="#fff" stroke="#c0d5e7" stroke-width="2"/>
+<text x="48" y="290" font-family="DejaVu Sans" font-size="21" fill="#46627b" font-weight="700" text-anchor="start">RESOURCE GROUP  /  rg-younas-novabank-network</text>
+<text x="2350" y="290" font-family="DejaVu Sans" font-size="21" fill="#46627b" font-weight="600" text-anchor="end">3 regions   •   3 VNets   •   22 inventory resources</text>
+<rect x="780" y="160" width="410" height="75" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="796" y="175" width="45" height="45" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(803.65 182.65) scale(0.9281250000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="9" r="6"/><path d="M4 29v-4c0-6 5-9 12-9s12 3 12 9v4z"/>
+</g>
+<text x="855" y="194" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">Administrator</text>
+<text x="855" y="222" font-family="DejaVu Sans" font-size="18" fill="#526a80" font-weight="400" text-anchor="start">Azure Portal • SSH via Bastion</text>
+<rect x="1210" y="160" width="410" height="75" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="1226" y="175" width="45" height="45" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(1233.65 182.65) scale(0.9281250000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="6" ry="14"/><path d="M2 16h28M5 8h22M5 24h22"/>
+</g>
+<text x="1285" y="194" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">Approved internet</text>
+<text x="1285" y="222" font-family="DejaVu Sans" font-size="18" fill="#526a80" font-weight="400" text-anchor="start">Microsoft / GitHub API</text>
+<rect x="45" y="306" width="520" height="815" rx="18" fill="#f1f7fc" stroke="#83aed1" stroke-width="2"/>
+<rect x="740" y="306" width="920" height="815" rx="18" fill="#f1f7fc" stroke="#83aed1" stroke-width="2"/>
+<rect x="1835" y="306" width="520" height="815" rx="18" fill="#f1f7fc" stroke="#83aed1" stroke-width="2"/>
+<text x="67" y="341" font-family="DejaVu Sans" font-size="19" fill="#0068b5" font-weight="700" text-anchor="start">GERMANY WEST CENTRAL</text>
+<text x="67" y="375" font-family="DejaVu Sans" font-size="29" fill="#102e4b" font-weight="700" text-anchor="start">SPOKE  /  Core</text>
+<text x="67" y="403" font-family="DejaVu Sans" font-size="22" fill="#45647d" font-weight="600" text-anchor="start">10.1.0.0/16</text>
+<rect x="60" y="421" width="490" height="377" rx="14" fill="#fff" stroke="#8fbae0" stroke-width="2"/>
+<text x="77" y="454" font-family="DejaVu Sans" font-size="24" fill="#005d9d" font-weight="700" text-anchor="start">vnet-spoke-core</text>
+<rect x="75" y="472" width="460" height="309" rx="12" fill="#f3f9ff" stroke="#83b7e0" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="91" y="503" font-family="DejaVu Sans" font-size="20" fill="#225a84" font-weight="700" text-anchor="start">snet-core  •  10.1.1.0/24</text>
+<rect x="90" y="519" width="430" height="84" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="106" y="534" width="45" height="45" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(113.65 541.65) scale(0.9281250000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="3" width="28" height="20" rx="2"/><path d="M16 23v6M9 29h14M6 8h20"/>
+</g>
+<text x="165" y="553" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">vm-core01</text>
+<text x="165" y="581" font-family="DejaVu Sans" font-size="18" fill="#526a80" font-weight="400" text-anchor="start">10.1.1.4  •  Ubuntu 22.04</text>
+<text x="105" y="627" font-family="DejaVu Sans" font-size="18" fill="#46627b" font-weight="400" text-anchor="start">NIC: vm-core01130</text>
+<rect x="105" y="642" width="165" height="30" rx="15" fill="#e7f6ed" stroke="none" stroke-width="1"/>
+<text x="187.5" y="663" font-family="DejaVu Sans" font-size="17" fill="#087642" font-weight="700" text-anchor="middle">NO PUBLIC IP</text>
+<text x="105" y="699" font-family="DejaVu Sans" font-size="22" fill="#153b5b" font-weight="700" text-anchor="start">nsg-core  |  NIC security</text>
+<text x="105" y="725" font-family="DejaVu Sans" font-size="18" fill="#344e67" font-weight="400" text-anchor="start">Allow SSH from Bastion subnet only</text>
+<text x="105" y="749" font-family="DejaVu Sans" font-size="18" fill="#344e67" font-weight="400" text-anchor="start">Deny other inbound SSH</text>
+<path d="M305 798 V829" fill="none" stroke="#7693aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#grey)"/>
+<rect x="60" y="835" width="490" height="248" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="77" y="850" width="44" height="44" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(84.48 857.48) scale(0.9075000000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 26V6M5 15h21M5 24h21M22 11l4 4-4 4M22 20l4 4-4 4M1 10l4-4 4 4"/>
+</g>
+<text x="135" y="871" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">rt-core-to-fw</text>
+<text x="135" y="894" font-family="DejaVu Sans" font-size="16" fill="#526a80" font-weight="400" text-anchor="start">Regional route table • subnet association</text>
+<path d="M78 910 H532" fill="none" stroke="#d4e4ef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="79" y="936" font-family="DejaVu Sans" font-size="16" fill="#46627b" font-weight="700" text-anchor="start">DESTINATION</text>
+<text x="316" y="936" font-family="DejaVu Sans" font-size="16" fill="#46627b" font-weight="700" text-anchor="start">NEXT HOP</text>
+<text x="79" y="969" font-family="DejaVu Sans" font-size="22" fill="#142c45" font-weight="600" text-anchor="start">0.0.0.0/0</text>
+<text x="79" y="1003" font-family="DejaVu Sans" font-size="22" fill="#142c45" font-weight="600" text-anchor="start">10.2.0.0/16</text>
+<text x="316" y="969" font-family="DejaVu Sans" font-size="22" fill="#0078d4" font-weight="700" text-anchor="start">10.0.1.4</text>
+<text x="316" y="1003" font-family="DejaVu Sans" font-size="22" fill="#0078d4" font-weight="700" text-anchor="start">10.0.1.4</text>
+<text x="79" y="1049" font-family="DejaVu Sans" font-size="19" fill="#526a80" font-weight="400" text-anchor="start">Next-hop type: Virtual appliance</text>
+<text x="1857" y="341" font-family="DejaVu Sans" font-size="19" fill="#0068b5" font-weight="700" text-anchor="start">JAPAN EAST</text>
+<text x="1857" y="375" font-family="DejaVu Sans" font-size="29" fill="#102e4b" font-weight="700" text-anchor="start">SPOKE  /  Cards</text>
+<text x="1857" y="403" font-family="DejaVu Sans" font-size="22" fill="#45647d" font-weight="600" text-anchor="start">10.2.0.0/16</text>
+<rect x="1850" y="421" width="490" height="377" rx="14" fill="#fff" stroke="#8fbae0" stroke-width="2"/>
+<text x="1867" y="454" font-family="DejaVu Sans" font-size="24" fill="#005d9d" font-weight="700" text-anchor="start">vnet-spoke-cards</text>
+<rect x="1865" y="472" width="460" height="309" rx="12" fill="#f3f9ff" stroke="#83b7e0" stroke-width="1.7" stroke-dasharray="8 5"/>
+<text x="1881" y="503" font-family="DejaVu Sans" font-size="20" fill="#225a84" font-weight="700" text-anchor="start">snet-cards  •  10.2.1.0/24</text>
+<rect x="1880" y="519" width="430" height="84" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="1896" y="534" width="45" height="45" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(1903.65 541.65) scale(0.9281250000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="3" width="28" height="20" rx="2"/><path d="M16 23v6M9 29h14M6 8h20"/>
+</g>
+<text x="1955" y="553" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">vm-cards01</text>
+<text x="1955" y="581" font-family="DejaVu Sans" font-size="18" fill="#526a80" font-weight="400" text-anchor="start">10.2.1.4  •  Ubuntu 22.04</text>
+<text x="1895" y="627" font-family="DejaVu Sans" font-size="18" fill="#46627b" font-weight="400" text-anchor="start">NIC: vm-cards0180</text>
+<rect x="1895" y="642" width="165" height="30" rx="15" fill="#e7f6ed" stroke="none" stroke-width="1"/>
+<text x="1977.5" y="663" font-family="DejaVu Sans" font-size="17" fill="#087642" font-weight="700" text-anchor="middle">NO PUBLIC IP</text>
+<text x="1895" y="699" font-family="DejaVu Sans" font-size="22" fill="#153b5b" font-weight="700" text-anchor="start">nsg-cards  |  NIC security</text>
+<text x="1895" y="725" font-family="DejaVu Sans" font-size="18" fill="#344e67" font-weight="400" text-anchor="start">Allow SSH from Bastion subnet only</text>
+<text x="1895" y="749" font-family="DejaVu Sans" font-size="18" fill="#344e67" font-weight="400" text-anchor="start">Deny other inbound SSH</text>
+<text x="1895" y="773" font-family="DejaVu Sans" font-size="18" fill="#087642" font-weight="600" text-anchor="start">Allow TCP 443 from Core CIDR</text>
+<path d="M2095 798 V829" fill="none" stroke="#7693aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#grey)"/>
+<rect x="1850" y="835" width="490" height="248" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="1867" y="850" width="44" height="44" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(1874.48 857.48) scale(0.9075000000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M5 26V6M5 15h21M5 24h21M22 11l4 4-4 4M22 20l4 4-4 4M1 10l4-4 4 4"/>
+</g>
+<text x="1925" y="871" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">rt-cards-to-fw</text>
+<text x="1925" y="894" font-family="DejaVu Sans" font-size="16" fill="#526a80" font-weight="400" text-anchor="start">Regional route table • subnet association</text>
+<path d="M1868 910 H2322" fill="none" stroke="#d4e4ef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1869" y="936" font-family="DejaVu Sans" font-size="16" fill="#46627b" font-weight="700" text-anchor="start">DESTINATION</text>
+<text x="2106" y="936" font-family="DejaVu Sans" font-size="16" fill="#46627b" font-weight="700" text-anchor="start">NEXT HOP</text>
+<text x="1869" y="969" font-family="DejaVu Sans" font-size="22" fill="#142c45" font-weight="600" text-anchor="start">0.0.0.0/0</text>
+<text x="1869" y="1003" font-family="DejaVu Sans" font-size="22" fill="#142c45" font-weight="600" text-anchor="start">10.1.0.0/16</text>
+<text x="2106" y="969" font-family="DejaVu Sans" font-size="22" fill="#0078d4" font-weight="700" text-anchor="start">10.0.1.4</text>
+<text x="2106" y="1003" font-family="DejaVu Sans" font-size="22" fill="#0078d4" font-weight="700" text-anchor="start">10.0.1.4</text>
+<text x="1869" y="1049" font-family="DejaVu Sans" font-size="19" fill="#526a80" font-weight="400" text-anchor="start">Next-hop type: Virtual appliance</text>
+<text x="762" y="341" font-family="DejaVu Sans" font-size="19" fill="#0068b5" font-weight="700" text-anchor="start">WEST US</text>
+<text x="762" y="375" font-family="DejaVu Sans" font-size="29" fill="#102e4b" font-weight="700" text-anchor="start">HUB  /  Central security</text>
+<text x="762" y="403" font-family="DejaVu Sans" font-size="22" fill="#45647d" font-weight="600" text-anchor="start">10.0.0.0/16</text>
+<rect x="755" y="421" width="890" height="387" rx="14" fill="#fff" stroke="#8fbae0" stroke-width="2"/>
+<text x="773" y="454" font-family="DejaVu Sans" font-size="25" fill="#005d9d" font-weight="700" text-anchor="start">vnet-hub</text>
+<rect x="775" y="469" width="690" height="94" rx="11" fill="#f0faf9" stroke="#79c1b9" stroke-width="1.8" stroke-dasharray="8 5"/>
+<rect x="791" y="482" width="48" height="48" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(799.16 490.16) scale(0.99)" stroke="#00877e" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 2L29 7v10c0 6-6 11-13 14C9 28 3 23 3 17V7z"/><path d="m10 16 4 4 8-9"/>
+</g>
+<text x="854" y="496" font-family="DejaVu Sans" font-size="20" fill="#185d5a" font-weight="700" text-anchor="start">AzureBastionSubnet  •  10.0.3.0/26</text>
+<text x="854" y="525" font-family="DejaVu Sans" font-size="23" fill="#123d52" font-weight="700" text-anchor="start">bas-hub  |  Basic  •  pip-bastion</text>
+<text x="854" y="549" font-family="DejaVu Sans" font-size="17" fill="#526a80" font-weight="400" text-anchor="start">Private SSH to both spokes via global peering</text>
+<rect x="775" y="579" width="850" height="114" rx="12" fill="#e8f4ff" stroke="#368ac6" stroke-width="2.4"/>
+<rect x="793" y="595" width="53" height="53" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(802.01 604.01) scale(1.0931250000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="4" width="28" height="24" rx="2"/><path d="M2 12h28M2 20h28M11 4v8M22 4v8M16 12v8M11 20v8M22 20v8"/>
+</g>
+<text x="860" y="606" font-family="DejaVu Sans" font-size="20" fill="#225a84" font-weight="700" text-anchor="start">AzureFirewallSubnet  •  10.0.1.0/26</text>
+<text x="860" y="638" font-family="DejaVu Sans" font-size="26" fill="#10466f" font-weight="700" text-anchor="start">afw-hub  |  Basic  •  10.0.1.4  •  pip-afw</text>
+<text x="860" y="668" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Stateful inspection • spoke-to-spoke and outbound internet</text>
+<rect x="775" y="710" width="850" height="80" rx="11" fill="#f5f9fd" stroke="#a8bdd0" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text x="792" y="738" font-family="DejaVu Sans" font-size="20" fill="#344e67" font-weight="700" text-anchor="start">AzureFirewallManagementSubnet  •  10.0.2.0/26</text>
+<text x="792" y="768" font-family="DejaVu Sans" font-size="20" fill="#526a80" font-weight="400" text-anchor="start">Firewall management interface  •  pip-afw-management</text>
+<path d="M1170 235 V469" fill="none" stroke="#00877e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#teal)"/>
+<path d="M1545 579 V235" fill="none" stroke="#0078d4" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="991" y="239" width="145" height="21" rx="5" fill="#f5f9fd" stroke="none" stroke-width="1"/>
+<text x="1063" y="255" font-family="DejaVu Sans" font-size="16" fill="#00877e" font-weight="600" text-anchor="middle">Portal HTTPS</text>
+<rect x="1355" y="239" width="176" height="21" rx="5" fill="#f5f9fd" stroke="none" stroke-width="1"/>
+<text x="1443" y="255" font-family="DejaVu Sans" font-size="16" fill="#0078d4" font-weight="600" text-anchor="middle">Filtered egress</text>
+<path d="M775 514 H630 V545 H520" fill="none" stroke="#00877e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6" marker-end="url(#teal)"/>
+<path d="M1465 514 H1760 V545 H1880" fill="none" stroke="#00877e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6" marker-end="url(#teal)"/>
+<path d="M520 575 H610 V637 H775" fill="none" stroke="#0078d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<path d="M1625 637 H1790 V575 H1880" fill="none" stroke="#0078d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<rect x="570" y="665" width="164" height="112" rx="8" fill="#fff" stroke="#dae7f1" stroke-width="1"/>
+<text x="652" y="688" font-family="DejaVu Sans" font-size="16" fill="#0068b5" font-weight="700" text-anchor="middle">GLOBAL VNET</text>
+<text x="652" y="708" font-family="DejaVu Sans" font-size="16" fill="#0068b5" font-weight="700" text-anchor="middle">PEERING</text>
+<text x="652" y="735" font-family="DejaVu Sans" font-size="16" fill="#344e67" font-weight="500" text-anchor="middle">hub-to-core</text>
+<text x="652" y="756" font-family="DejaVu Sans" font-size="16" fill="#344e67" font-weight="500" text-anchor="middle">core-to-hub</text>
+<rect x="1666" y="665" width="164" height="112" rx="8" fill="#fff" stroke="#dae7f1" stroke-width="1"/>
+<text x="1748" y="688" font-family="DejaVu Sans" font-size="16" fill="#0068b5" font-weight="700" text-anchor="middle">GLOBAL VNET</text>
+<text x="1748" y="708" font-family="DejaVu Sans" font-size="16" fill="#0068b5" font-weight="700" text-anchor="middle">PEERING</text>
+<text x="1748" y="735" font-family="DejaVu Sans" font-size="16" fill="#344e67" font-weight="500" text-anchor="middle">hub-to-cards</text>
+<text x="1748" y="756" font-family="DejaVu Sans" font-size="16" fill="#344e67" font-weight="500" text-anchor="middle">cards-to-hub</text>
+<rect x="755" y="828" width="545" height="255" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="774" y="844" width="45" height="45" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(781.65 851.65) scale(0.9281250000000001)" stroke="#0078d4" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 2L29 7v10c0 6-6 11-13 14C9 28 3 23 3 17V7z"/><path d="m10 16 4 4 8-9"/>
+</g>
+<text x="833" y="865" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">afwp-novabank  |  Basic</text>
+<text x="833" y="891" font-family="DejaVu Sans" font-size="18" fill="#526a80" font-weight="400" text-anchor="start">Firewall Policy</text>
+<path d="M775 905 H1280" fill="none" stroke="#d4e4ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="774" y="932" font-family="DejaVu Sans" font-size="20" fill="#0068b5" font-weight="700" text-anchor="start">200  •  rc-spoke-to-spoke</text>
+<text x="774" y="958" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Allow Core → Cards: TCP 443</text>
+<text x="774" y="988" font-family="DejaVu Sans" font-size="20" fill="#0068b5" font-weight="700" text-anchor="start">300  •  rc-internet</text>
+<text x="774" y="1013" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">www.microsoft.com • api.github.com (HTTP/S)</text>
+<text x="774" y="1039" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">WindowsUpdate FQDN tag: HTTPS</text>
+<text x="774" y="1065" font-family="DejaVu Sans" font-size="19" fill="#9d3542" font-weight="700" text-anchor="start">Unmatched traffic: default deny</text>
+<rect x="1315" y="828" width="330" height="255" rx="12" fill="#fff" stroke="#b5d1e6" stroke-width="1.8"/>
+<rect x="1331" y="844" width="43" height="43" rx="10" fill="#e5f3ff" stroke="none" stroke-width="1"/>
+<g transform="translate(1338.31 851.31) scale(0.8868750000000001)" stroke="#7558a7" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M4 28h24M7 25V16h4v9M15 25V8h4v17M23 25V3h4v22"/>
+</g>
+<text x="1385" y="865" font-family="DejaVu Sans" font-size="23" fill="#153b5b" font-weight="700" text-anchor="start">law-novabank</text>
+<text x="1332" y="908" font-family="DejaVu Sans" font-size="19" fill="#526a80" font-weight="400" text-anchor="start">Log Analytics workspace</text>
+<path d="M1332 923 H1628" fill="none" stroke="#d4e4ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1332" y="947" font-family="DejaVu Sans" font-size="18" fill="#7558a7" font-weight="700" text-anchor="start">diag-afw-novabank</text>
+<text x="1332" y="976" font-family="DejaVu Sans" font-size="18" fill="#344e67" font-weight="400" text-anchor="start">AZFWNetworkRule</text>
+<text x="1332" y="1004" font-family="DejaVu Sans" font-size="18" fill="#344e67" font-weight="400" text-anchor="start">AZFWApplicationRule</text>
+<text x="1332" y="1052" font-family="DejaVu Sans" font-size="17" fill="#526a80" font-weight="400" text-anchor="start">Centralized allow/deny logs</text>
+<path d="M775 674 H764 V815 H1000 V828" fill="none" stroke="#7693aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#grey)"/>
+<path d="M1625 674 H1635 V815 H1480 V828" fill="none" stroke="#7558a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" marker-end="url(#purple)"/>
+<text x="1200" y="1141" font-family="DejaVu Sans" font-size="19" fill="#46627b" font-weight="600" text-anchor="middle">No direct spoke-to-spoke peering  •  Cross-spoke traffic is routed through Azure Firewall</text>
+<text x="42" y="1193" font-family="DejaVu Sans" font-size="26" fill="#153b5b" font-weight="700" text-anchor="start">PHASE 7  /  VERIFIED SECURITY RESULTS</text>
+<text x="2356" y="1193" font-family="DejaVu Sans" font-size="18" fill="#526a80" font-weight="400" text-anchor="end">Observed lab tests, not a production security audit</text>
+<rect x="42" y="1212" width="560" height="126" rx="12" fill="#fff" stroke="#caddea" stroke-width="1.5"/>
+<rect x="42" y="1212" width="7" height="126" rx="3" fill="#00877e" stroke="none" stroke-width="1"/>
+<text x="62" y="1245" font-family="DejaVu Sans" font-size="23" fill="#00877e" font-weight="700" text-anchor="start">Private administration</text>
+<text x="62" y="1277" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Bastion SSH: both VMs connected</text>
+<text x="62" y="1304" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Neither workload VM has a public IP</text>
+<rect x="628" y="1212" width="560" height="126" rx="12" fill="#fff" stroke="#caddea" stroke-width="1.5"/>
+<rect x="628" y="1212" width="7" height="126" rx="3" fill="#087642" stroke="none" stroke-width="1"/>
+<text x="648" y="1245" font-family="DejaVu Sans" font-size="23" fill="#087642" font-weight="700" text-anchor="start">Inter-spoke HTTPS</text>
+<text x="648" y="1277" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Core → Cards TCP 443: HTTP 200</text>
+<text x="648" y="1304" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Firewall log: 3 allow records</text>
+<rect x="1214" y="1212" width="560" height="126" rx="12" fill="#fff" stroke="#caddea" stroke-width="1.5"/>
+<rect x="1214" y="1212" width="7" height="126" rx="3" fill="#a73543" stroke="none" stroke-width="1"/>
+<text x="1234" y="1245" font-family="DejaVu Sans" font-size="23" fill="#a73543" font-weight="700" text-anchor="start">Inter-spoke SSH</text>
+<text x="1234" y="1277" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Core → Cards TCP 22: denied</text>
+<text x="1234" y="1304" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Firewall log: 7 deny records</text>
+<rect x="1800" y="1212" width="560" height="126" rx="12" fill="#fff" stroke="#caddea" stroke-width="1.5"/>
+<rect x="1800" y="1212" width="7" height="126" rx="3" fill="#087642" stroke="none" stroke-width="1"/>
+<text x="1820" y="1245" font-family="DejaVu Sans" font-size="23" fill="#087642" font-weight="700" text-anchor="start">Core internet filtering</text>
+<text x="1820" y="1277" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Microsoft and GitHub: HTTP 200</text>
+<text x="1820" y="1304" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Google HTTPS: denied</text>
+<rect x="42" y="1360" width="2318" height="96" rx="12" fill="#eaf3fa" stroke="none" stroke-width="1"/>
+<text x="61" y="1390" font-family="DejaVu Sans" font-size="18" fill="#46627b" font-weight="700" text-anchor="start">LEGEND</text>
+<path d="M175 1384 H236" fill="none" stroke="#0078d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="255" y="1390" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Routed data / global peering</text>
+<path d="M630 1384 H691" fill="none" stroke="#00877e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6" marker-end="url(#teal)"/>
+<text x="710" y="1390" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Bastion SSH</text>
+<path d="M985 1384 H1046" fill="none" stroke="#7558a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6" marker-end="url(#purple)"/>
+<text x="1065" y="1390" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Diagnostic logs</text>
+<path d="M1360 1384 H1421" fill="none" stroke="#7693aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#grey)"/>
+<text x="1440" y="1390" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Configuration association</text>
+<text x="61" y="1430" font-family="DejaVu Sans" font-size="19" fill="#344e67" font-weight="400" text-anchor="start">Peering itself is non-transitive; UDRs and Azure Firewall provide controlled forwarding. Stateful return traffic is permitted for allowed flows.</text>
+<text x="2355" y="1481" font-family="DejaVu Sans" font-size="16" fill="#68839a" font-weight="400" text-anchor="end">Source: NovaBank resource inventory and Phase 1–7 deployment / test evidence</text>
+</svg>
