@@ -1,10 +1,13 @@
 # NovaBank — Multi-region Azure Hub-and-Spoke Secure Network
 
-A hands-on Azure networking and security lab for a fictional digital bank. Built and tested through the Azure Portal as part of the Pakistan Software Export Board (PSEB) Cloud Infrastructure training programme.
+A hands-on Azure networking and security lab for a fictional digital bank. Built and tested through the Azure Portal as part of the Pakistan Software Export Board (PSEB) Cloud Infrastructure training programme at PNY Trainings.
 
 **Author:** Muhammad Younas Sohail  
 **Completed:** December 2026  
-**Scope:** Educational infrastructure deployment and validation, not a production banking system.
+**Scope:** Educational infrastructure deployment and validation, not a production banking system.  
+**Deployment status:** Completed, tested and documented. The lab resource group was deleted after evidence capture (author-confirmed, 29 December 2026). No live deployment is provided by this repository.
+
+[LinkedIn project showcase](https://www.linkedin.com/feed/update/urn:li:activity:7543673083476283393/)
 
 ## Architecture
 
@@ -72,5 +75,15 @@ These are log records, not unique connections or attacks. Many denied applicatio
 The most important architecture lesson was that peering alone does not make spoke networks transitive. Regional UDRs and a stateful firewall enabled intentional transit without adding direct spoke-to-spoke peering. Effective routes and allow/deny logs helped verify both routing behavior and policy enforcement.
 
 This deployment was a lab: certificate validation, independently initiated reverse HTTPS, and approved internet access from the Cards VM were not independently tested. Ubuntu update endpoints were blocked by the demonstrated allowlist and would require an approved patching policy in production. A single cross-region hub also introduces latency and a shared dependency.
+
+## Cleanup and next steps
+
+The original deployment has been decommissioned to avoid ongoing lab resource charges. The diagrams, configuration and results describe the historical deployment; reader-run KQL queries require a new or retained workspace with relevant logs. The original test results have not been rerun after deletion.
+
+Future improvements include a Bicep or Terraform deployment, an approved Ubuntu patching allowlist, trusted TLS certificate validation, and measured cross-region latency and resilience. These are proposed enhancements, not features delivered in this lab.
+
+## Acknowledgments
+
+This project was completed during the [Pakistan Software Export Board (PSEB)](https://www.linkedin.com/company/pseb/) Cloud Infrastructure training programme at [PNY Trainings](https://www.linkedin.com/company/pny-trainings/), with guidance from [Muhammad Arslan Akmal](https://www.linkedin.com/in/arslanakmal/).
 
 The repository contains documentation and evidence, not an automated infrastructure-as-code deployment. Raw screenshots, account identifiers, private submission details and credentials are intentionally excluded.
